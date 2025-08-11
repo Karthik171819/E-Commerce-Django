@@ -1,0 +1,93 @@
+{% extends 'shop/layouts/main.html' %}
+{% block content %}
+<style>
+    .login-container {
+        min-height: 100vh;
+        background: linear-gradient(to right, #f0f4f8, #d9e4f5); /* Soft pastel gradient */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        background: #ffffff;
+        border: none;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .login-card h3 {
+        font-weight: 700;
+        color: #3f51b5;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 15px;
+        border: 1px solid #ccd5e0;
+    }
+
+    .form-control:focus {
+        border-color: #3f51b5;
+        box-shadow: 0 0 0 0.15rem rgba(63, 81, 181, 0.25);
+    }
+
+    .btn-primary {
+        background-color: #3f51b5;
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #303f9f;
+    }
+
+    .register-link {
+        font-size: 14px;
+    }
+
+    .register-link a {
+        color: #3f51b5;
+        text-decoration: none;
+    }
+
+    .register-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        <h3 class="text-center mb-4">Welcome Back </h3>
+        <p class="text-center text-muted mb-4">Please login to continue</p>
+
+        {% include 'shop/inc/message.html' %}
+
+        <form method="post" action="">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" name="username" id="username" class="form-control" placeholder="Enter your username" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" name="password" id="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+
+        <div class="text-center mt-4 register-link">
+            Don't have an account? <a href="{% url 'register' %}">Register here</a>
+        </div>
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,95 @@
+{% extends 'shop/layouts/main.html' %}
+{% block content %}
+{% include 'shop/inc/slider.html' %}
+
+<style>
+    .product-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        height: 100%;
+        padding: 4px;
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card .card-img-top {
+        height: 250px; /* reduced from 250px */
+        object-fit: contain;
+        background: #f9f9f9;
+        border-bottom: 1px solid #eee;
+    }
+
+    .product-card .card-body {
+        padding: 8px 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 90px; /* reduced height */
+    }
+
+    .product-card .card-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0;
+        color: #3f51b5;
+        line-height: 1.2;
+        height: 34px;
+        overflow: hidden;
+    }
+
+    .product-card .card-text {
+        font-size: 20px;
+        margin: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .old_price {
+        color: #888;
+        font-size: 13px;
+    }
+
+    .new_price {
+        padding:2px;
+        border-radius: 8px;
+        background-color: green;
+        color: white;
+        font-weight: 600;
+        font-size: 13px;
+    }
+</style>
+
+<div class="container" style="margin-top: 70px;">
+    <div class="row">
+        <div class="col-12">
+            <h4 class="mb-3">Latest Offers</h4>
+             <marquee><b>Dont miss the Offer Grab Your Favourite Items On Lowest Price</b></marquee>
+            <hr style="border-color:#b8bfc2;">
+        </div>
+
+        {% for item in products %}
+        <div class="col-md-4 col-lg-3 mb-3 d-flex align-items-stretch">
+            <div class="card product-card w-100">
+                <img src="{{ item.product_image.url }}" class="card-img-top" alt="{{ item.name }}">
+                <a href="{% url 'product_details' item.category.name item.name %}" class="text-decoration-none text-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-truncate">{{ item.name }}</h6>
+                        <p class="card-text">
+                            <span class="old_price"><s>Rs.{{ item.original_price|stringformat:'d' }}</s></span>
+                            <span class="new_price">Rs.{{ item.selling_price|stringformat:'d' }}</span>
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,84 @@
+{% extends 'shop/layouts/main.html' %}
+{% block content %}
+
+<section class="bg-light py-4 my-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-3">{{category_name}} Products</h4>
+                <hr style="border-color:#b8bfc2;">
+                <nav aria-label="bredcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                        <li class="breadcrumb-item active">{{category_name}} Collections</li>
+                    </ol>
+                </nav>
+                {% include 'shop/inc/message.html' %}
+            </div>
+
+           {% for item in products %}
+<div class="col-md-6 col-lg-3">
+    <div class="card product-card my-2" style="height: 300px;">
+        <img src="{{ item.product_image.url }}" class="card-img-top" alt="{{ item.name }}"
+             style="height: 140px; object-fit: contain; border-bottom: 1px solid #ccc;">
+        <a href="{% url 'product_details' category_name item.name %}" class="text-decoration-none text-dark">
+            <div class="card-body p-2 d-flex flex-column justify-content-between">
+                <h6 class="card-title text-primary text-truncate">{{ item.name }}</h6>
+                <p class="card-text mt-auto mb-0">
+                    <span class="float-start old_price"><s>Rs.{{ item.original_price|stringformat:'d' }}</s></span>
+                    <span class="float-end new_price">Rs.{{ item.selling_price|stringformat:'d' }}</span>
+                </p>
+            </div>
+        </a>
+    </div>
+</div>
+{% endfor %}
+
+
+        </div>
+    </div>
+</section>
+
+<style>
+    .old_price {
+        color: #888; /* Gray for old price */
+        font-size: 14px;
+    }
+
+    .new_price {
+        background-color: green;
+        border-radius: 8px;
+        padding: 2px;
+        color: white; /* Bright red for new price */
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .product-card {
+        height: 100%;
+        min-height: 320px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .product-card img {
+        height: 200px;
+        object-fit: contain;
+        padding: 5px;
+    }
+
+    .product-card .card-body {
+        border-top: 3px solid #ddd;
+        margin-top: 5px;
+        padding-top: 10px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+</style>
+
+
+
+{% endblock content %}
